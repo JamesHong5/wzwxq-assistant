@@ -180,3 +180,7 @@ wzwxq-assistant/
 
 > 说明：棋手技能与阵容内容均来自公开攻略（已在每套 `sources` 标注出处），版权归原作者所有；
 > 数据随版本迭代，欢迎在 `public/data/` 中补充 / 修正并提 PR。
+
+## 线上站点
+
+部署完成后访问：<https://jameshong5.github.io/wzwxq-assistant/>
