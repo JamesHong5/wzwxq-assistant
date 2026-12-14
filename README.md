@@ -49,6 +49,26 @@ npm install
 npm run dev        # 本地开发，默认 http://localhost:5173
 ```
 
+> ⚠️ **踩坑提示**：若启动时报 `Cannot find module @rollup/rollup-win32-x64-msvc` 或 `is not a valid Win32 application`（npm optional dependencies 已知 bug，npm/cli#4828），执行以下修复后重装：
+>
+> ```bash
+> rm -rf node_modules package-lock.json
+> npm install
+> ```
+
+### 一键启动器（免命令行）
+
+不想敲命令的话，直接**双击项目根目录的 `启动器.cmd`**：
+
+- 自动弹出网页控制面板；
+- 点「▶ 启动服务器」→ 自动运行 `npm run dev`，端口就绪后**自动弹出** http://localhost:5173/ 页面；
+- 点「■ 停止服务器」→ 自动结束 dev server 进程树并释放端口；
+- 状态实时显示，关闭控制面板窗口不影响已启动的服务。
+
+原理：`启动器.cmd`（内容纯 ASCII，规避中文路径乱码）调用 `node launcher.mjs`——一个零依赖的本地小服务（端口 8765 起自动递增），提供网页界面和 `/api/start`、`/api/stop`、`/api/status` 接口。
+
+> 完整操作说明见 [`docs/使用指南.md`](docs/使用指南.md)（环境准备 / 命令 / 页面流程 / 数据更新 / 部署 / 推荐算法 / 目录结构）。
+
 ## 构建
 
 ```bash
@@ -104,6 +124,12 @@ wzwxq-assistant/
 ├── tailwind.config.js
 ├── postcss.config.js
 ├── .nojekyll
+├── 启动器.cmd            # 一键启动器入口（双击）
+├── launcher.mjs          # 一键启动器：本地小服务 + 网页面板（启停 dev server）
+├── 使用说明.txt
+├── docs/
+│   ├── 使用指南.md        # 完整操作说明（环境/命令/流程/数据/部署/算法）
+│   └── announcement-integration-prd.md
 ├── .github/workflows/
 │   ├── deploy.yml         # 构建并部署 Pages
 │   └── refresh-db.yml     # 定时抓取官方数据并提交（联动部署）
